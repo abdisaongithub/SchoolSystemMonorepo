@@ -5,7 +5,8 @@ import 'features/auth/auth_bloc.dart';
 import 'features/auth/auth_state.dart';
 import 'features/auth/login_screen.dart';
 import 'features/student/dashboard_screen.dart';
-import 'features/tracking/map_screen.dart';
+import 'features/tracking/tracking_screen.dart';
+import 'features/driver/driver_screen.dart';
 import 'scaffold_with_navbar.dart';
 
 void main() {
@@ -72,7 +73,7 @@ class _AppViewState extends State<AppView> {
               routes: [
                 GoRoute(
                   path: '/map',
-                  builder: (context, state) => const MapScreen(),
+                  builder: (context, state) => const TrackingScreen(),
                 ),
               ],
             ),
@@ -89,10 +90,8 @@ class _AppViewState extends State<AppView> {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: '/profile',
-                  builder: (context, state) => const Scaffold(
-                    body: Center(child: Text('Profile Placeholder')),
-                  ),
+                  path: '/driver', // Replaced Profile with Driver for demo
+                  builder: (context, state) => const DriverScreen(),
                 ),
               ],
             ),

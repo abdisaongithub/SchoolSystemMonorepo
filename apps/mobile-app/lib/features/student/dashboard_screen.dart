@@ -37,6 +37,12 @@ class DashboardScreen extends StatelessWidget {
           _buildClassCard('Math 101', '09:00 AM - 10:30 AM', Colors.orange),
           _buildClassCard('History 202', '11:00 AM - 12:30 PM', Colors.green),
           _buildClassCard('Physics Lab', '02:00 PM - 04:00 PM', Colors.purple),
+          
+          const SizedBox(height: 24),
+          _buildSectionTitle('Upcoming Exams'),
+          _buildExamCard('Mathematics Midterm', 'Oct 25, 2023', 'Room 302'),
+          _buildExamCard('Physics Final', 'Nov 10, 2023', 'Room 105'),
+          _buildExamCard('History Quiz', 'Nov 15, 2023', 'Online'),
         ],
       ),
     );
@@ -62,6 +68,21 @@ class DashboardScreen extends StatelessWidget {
         ),
         title: Text(subject),
         subtitle: Text(time),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      ),
+    );
+  }
+
+  Widget _buildExamCard(String subject, String date, String location) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        leading: const CircleAvatar(
+          backgroundColor: Colors.redAccent,
+          child: Icon(Icons.assignment, color: Colors.white),
+        ),
+        title: Text(subject),
+        subtitle: Text('$date • $location'),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
       ),
     );
